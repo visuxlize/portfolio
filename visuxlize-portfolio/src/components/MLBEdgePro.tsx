@@ -5,6 +5,7 @@ import {
   UserPlus, CircleDot, Zap, Flame, BarChart3, TrendingUp, Cloud, Target, Activity,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import EdgeProShowcase from './edge-pro/EdgeProShowcase';
 
 // Screenshots
 import img01 from '../Images/01-today-dashboard.png';
@@ -55,7 +56,7 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 
 function StatCard({ value, label, sub }: { value: string; label: string; sub?: string }) {
   return (
-    <div className="card-base p-5 text-center">
+    <div className="card-base card-interactive p-5 text-center">
       <div className="font-display text-3xl font-bold text-slate-900 dark:text-white">{value}</div>
       <div className="mt-1 text-sm font-medium text-slate-700 dark:text-slate-300">{label}</div>
       {sub && <div className="mt-1 text-xs text-slate-500">{sub}</div>}
@@ -118,7 +119,7 @@ function PhoneFrameSm({ src, alt, caption }: { src: string; alt: string; caption
   );
 }
 
-// ── Browser chrome frame — wraps coded UI mockups for the web app (no screenshot files) ─────────
+// ── Browser chrome frame, wraps coded UI mockups for the web app (no screenshot files) ─────────
 
 function BrowserFrame({ url = 'mlbedgepro.dev', title, children }: { url?: string; title?: string; children: React.ReactNode }) {
   return (
@@ -141,7 +142,7 @@ function BrowserFrame({ url = 'mlbedgepro.dev', title, children }: { url?: strin
   );
 }
 
-// ── Diagram dark wrapper — forces consistent dark appearance in light+dark mode ─
+// ── Diagram dark wrapper, forces consistent dark appearance in light+dark mode ─
 
 function DiagramWrap({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -314,7 +315,7 @@ function PredictionPipelineDiagram() {
 function ParlayMathDiagram() {
   return (
     <div className="card-base p-5 border-l-2 border-l-primary">
-      <p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-4">Parlay Payout Math — matches FanDuel exactly</p>
+      <p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-4">Parlay Payout Math, matches FanDuel exactly</p>
       <div className="space-y-3 font-mono text-xs">
         {[
           { step: '01', label: 'Convert American odds → decimal', code: '+odds → (odds / 100) + 1\n−odds → (100 / |odds|) + 1' },
@@ -342,7 +343,7 @@ function ParlayMathDiagram() {
 //
 // ViewBox: 760 × 448
 // 5 horizontal bands, top = Presentation, bottom = External Services
-// Node x-positions computed via calcX() — no hardcoded values
+// Node x-positions computed via calcX(), no hardcoded values
 //
 // Layer y  h   bottom
 // [0] UI     8  76  84
@@ -455,7 +456,7 @@ function ArchitectureDiagram() {
                 fill={layer.labelColor}>
                 {layer.label}
                 {layer.sub && (
-                  <tspan fill="rgba(255,255,255,0.25)" fontWeight="400"> — {layer.sub}</tspan>
+                  <tspan fill="rgba(255,255,255,0.25)" fontWeight="400">, {layer.sub}</tspan>
                 )}
               </text>
 
@@ -568,13 +569,13 @@ function UMLDiagram() {
     <DiagramWrap title="UML Component Diagram">
       <svg viewBox="0 0 760 488" className="w-full" style={{ minWidth: 480, fontFamily: 'DM Sans, sans-serif' }}>
         <defs>
-          {/* solid arrow — composition */}
+          {/* solid arrow, composition */}
           <marker id="ua"  markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="rgba(100,116,139,0.6)"/></marker>
-          {/* orange arrow — primary composition */}
+          {/* orange arrow, primary composition */}
           <marker id="uap" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="rgba(255,120,40,0.78)"/></marker>
-          {/* indigo arrow — dependency */}
+          {/* indigo arrow, dependency */}
           <marker id="uab" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="rgba(129,140,248,0.72)"/></marker>
-          {/* teal arrow — API call */}
+          {/* teal arrow, API call */}
           <marker id="uat" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="rgba(45,212,191,0.72)"/></marker>
         </defs>
 
@@ -740,7 +741,7 @@ function PricingIterationDiagram() {
   const stages = [
     { v: 'v1', label: 'Single Pro tier', desc: 'One paywall. Everyone who wanted anything past the schedule had to pay immediately.' },
     { v: 'v2', label: 'Free / Fan / Pro', desc: 'Split into three tiers to let free users feel the product before paying, and let power users pay more for HR Deep Dive.' },
-    { v: 'v3', label: 'Free / Edge Pro $4.99', desc: 'Collapsed back to one clear paid plan at $4.99/mo — the three-tier matrix confused more people than it converted.' },
+    { v: 'v3', label: 'Free / Edge Pro $4.99', desc: 'Collapsed back to one clear paid plan at $4.99/mo, the three-tier matrix confused more people than it converted.' },
   ];
   return (
     <div className="card-base p-6">
@@ -789,7 +790,7 @@ const MLBEdgePro: React.FC = () => {
   ];
 
   const webTimeline = [
-    { phase: 'Foundation',              desc: 'Next.js 15 scaffold, Clerk auth, Drizzle schema on Supabase Postgres — porting the prediction engine from the mobile app to tRPC procedures.' },
+    { phase: 'Foundation',              desc: 'Next.js 15 scaffold, Clerk auth, Drizzle schema on Supabase Postgres, porting the prediction engine from the mobile app to tRPC procedures.' },
     { phase: 'Prop tools on web',       desc: 'Prop Builder and Edge Report ported to the browser; bet tracker moved off localStorage into Supabase once people needed it to follow them across devices.' },
     { phase: 'Monetization',            desc: 'Stripe checkout wired in, then rebuilt after the first Clerk-billing implementation broke in production; pricing collapsed from a 3-tier matrix to one $4.99/mo Edge Pro plan.' },
     { phase: 'Live odds integration',   desc: 'The Odds API added for real FanDuel lines feeding Pitcher Ks, 1st Inning O/U, and moneyline props, so the model is checked against the real market, not just itself.' },
@@ -815,18 +816,22 @@ const MLBEdgePro: React.FC = () => {
         <motion.div initial="hidden" animate="show" variants={stagger}>
           <motion.div variants={fade}>
             <div className="mb-4 flex flex-wrap items-center gap-3">
-              <span className="rounded-full border border-rose-500/40 bg-rose-950/40 px-3 py-1 text-xs font-semibold text-rose-400">Personal project</span>
+              <span className="rounded-full border border-rose-500/40 bg-rose-950/40 px-3 py-1 text-xs font-semibold text-rose-400">Founder &amp; sole developer</span>
               <span className="rounded-full border border-emerald-500/40 bg-emerald-950/40 px-3 py-1 text-xs font-semibold text-emerald-400">Live · Paying subscribers</span>
               <span className="rounded-full border border-orange-500/40 bg-orange-950/40 px-3 py-1 text-xs font-semibold text-orange-400">iOS · Web</span>
             </div>
             <SectionLabel>Case Study</SectionLabel>
             <h1 className="font-display text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white md:text-5xl">
-              MLB Edge Pro
+              Edge{' '}
+              <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-purple-400 bg-clip-text text-transparent">
+                Pro
+              </span>
             </h1>
             <p className="mt-4 text-lg leading-relaxed text-slate-600 dark:text-slate-400 max-w-2xl">
-              An MLB prediction and prop analysis platform, built solo on two fronts — a React Native + Expo
-              app for iOS, and a Next.js subscription web app at mlbedgepro.dev. Same prediction engine,
-              two different products, two different sets of lessons.
+              A live sports analytics platform I founded and build solo. It started as an MLB prediction
+              and prop-analysis tool and has grown into NBA, NFL and 10 soccer leagues, two products off
+              one engine: a React Native + Expo iOS app and a Next.js subscription web app at mlbedgepro.dev,
+              with paid Fan and Pro tiers. The MLB build below is where it all started.
             </p>
             <div className="mt-6 flex flex-wrap gap-4">
               <a href="https://mlbedgepro.dev" target="_blank" rel="noopener noreferrer"
@@ -845,6 +850,11 @@ const MLBEdgePro: React.FC = () => {
                 View on GitHub
               </a>
             </div>
+          </motion.div>
+
+          {/* Live product showcase, styled like mlbedgepro.dev */}
+          <motion.div variants={fade} className="mt-12">
+            <EdgeProShowcase />
           </motion.div>
 
           {/* Platform tab switcher */}
@@ -894,7 +904,7 @@ const MLBEdgePro: React.FC = () => {
                   <p className="text-xs font-bold uppercase tracking-widest text-orange-400/80 mb-3">Today Tab</p>
                   <h3 className="font-display text-2xl font-bold text-white mb-3">Every tab is a tool, not a page.</h3>
                   <p className="text-sm text-slate-400 leading-relaxed">
-                    The Today tab surfaces your featured team's game instantly — stadium photo, pitcher matchup,
+                    The Today tab surfaces your featured team's game instantly, stadium photo, pitcher matchup,
                     live weather, and a bet slip shortcut. Pregame info at a glance, no digging required.
                   </p>
                   <div className="mt-5 flex flex-wrap gap-2">
@@ -928,7 +938,7 @@ const MLBEdgePro: React.FC = () => {
             <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-3">Onboarding that sets context</h2>
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-8">
               Before any data, the app introduces its purpose, responsible gaming principles, and lets users
-              pick their favorite team — which shapes the Today tab's featured game card from the very first open.
+              pick their favorite team, which shapes the Today tab's featured game card from the very first open.
             </p>
           </motion.div>
           <motion.div variants={fade} className="grid grid-cols-3 sm:grid-cols-6 gap-4 justify-items-center">
@@ -1008,7 +1018,7 @@ const MLBEdgePro: React.FC = () => {
             <SectionLabel>Game Detail</SectionLabel>
             <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-4">Deep analysis on every game</h2>
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-8">
-              Tapping into a game surfaces the full pitcher card — ERA, WHIP, K/9, W/L — plus a weather
+              Tapping into a game surfaces the full pitcher card, ERA, WHIP, K/9, W/L, plus a weather
               overlay showing wind direction, speed, and temperature. The edge analysis section breaks down
               the prediction score with a per-factor reasoning panel.
             </p>
@@ -1090,8 +1100,8 @@ const MLBEdgePro: React.FC = () => {
               <SectionLabel>Player Profiles</SectionLabel>
               <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-4">Official MLB headshots + season stats</h2>
               <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-                Every player card pulls the official MLB headshot. Season stats — AVG, OPS, HR, RBI for
-                batters; ERA, WHIP, K/9, W/L for pitchers — sourced live from the MLB Stats API with no
+                Every player card pulls the official MLB headshot. Season stats, AVG, OPS, HR, RBI for
+                batters; ERA, WHIP, K/9, W/L for pitchers, sourced live from the MLB Stats API with no
                 API key required.
               </p>
               <div className="flex flex-wrap gap-2">
@@ -1112,7 +1122,7 @@ const MLBEdgePro: React.FC = () => {
             <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-4">Build parlays from model predictions</h2>
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-8">
               Pick a prop type (HR · Hit · 2+ Hits · Pitcher K's), select players across games, and watch
-              the combined probability and implied American odds update in real time. Save the slip — it
+              the combined probability and implied American odds update in real time. Save the slip, it
               instantly appears across every tab via shared React Context.
             </p>
           </motion.div>
@@ -1137,7 +1147,7 @@ const MLBEdgePro: React.FC = () => {
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-8">
               Saved slips persist via AsyncStorage. After games finish, log Won or Lost directly on the detail
               sheet. The Settings tab shows your live win rate, total ROI, and the last three slips at a
-              glance — no separate app needed.
+              glance, no separate app needed.
             </p>
           </motion.div>
           <motion.div variants={fade} className="flex flex-col sm:flex-row gap-8 items-center">
@@ -1149,7 +1159,7 @@ const MLBEdgePro: React.FC = () => {
               {[
                 { label: 'Open slips',         desc: 'Active parlays with combined probability and implied break-even odds.' },
                 { label: 'Won / Lost tabs',    desc: 'Complete history sorted by date. Tap any slip to see per-leg details.' },
-                { label: 'Win rate stat',      desc: 'Compounding accuracy metric — the more you log, the more honest the model gets.' },
+                { label: 'Win rate stat',      desc: 'Compounding accuracy metric, the more you log, the more honest the model gets.' },
                 { label: 'FanDuel odds input', desc: 'Enter actual sportsbook odds per leg. Model shows your edge vs. implied probability.' },
               ].map(item => (
                 <div key={item.label} className="flex items-start gap-3">
@@ -1177,9 +1187,9 @@ const MLBEdgePro: React.FC = () => {
           </motion.div>
           <motion.div variants={fade} className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             {[
-              { title: 'Win % — Weighted',   color: '#FF7828', bg: 'rgba(255,120,40,0.08)',  border: 'rgba(255,120,40,0.25)',  desc: 'Six factors scored and weighted. Pitcher ERA (30%), WHIP (15%), K/9 (10%), lineup OPS (25%), home field (10%), weather (10%). Score capped at 72% max.' },
-              { title: 'HR Prob — Binomial', color: '#818cf8', bg: 'rgba(99,102,241,0.08)',  border: 'rgba(99,102,241,0.25)',  desc: 'Batter OPS-based HR rate blended with pitcher HR/9 using binomial distribution over 4 plate appearances. Wind direction and speed applied as multiplicative boost.' },
-              { title: 'K Total — Poisson',  color: '#2dd4bf', bg: 'rgba(20,184,166,0.08)',  border: 'rgba(20,184,166,0.25)',  desc: 'Expected Ks = (K/9 ÷ 9) × estimated innings × lineup K-rate. Result compared against the FanDuel K line to surface over/under probability.' },
+              { title: 'Win %, Weighted',   color: '#FF7828', bg: 'rgba(255,120,40,0.08)',  border: 'rgba(255,120,40,0.25)',  desc: 'Six factors scored and weighted. Pitcher ERA (30%), WHIP (15%), K/9 (10%), lineup OPS (25%), home field (10%), weather (10%). Score capped at 72% max.' },
+              { title: 'HR Prob, Binomial', color: '#818cf8', bg: 'rgba(99,102,241,0.08)',  border: 'rgba(99,102,241,0.25)',  desc: 'Batter OPS-based HR rate blended with pitcher HR/9 using binomial distribution over 4 plate appearances. Wind direction and speed applied as multiplicative boost.' },
+              { title: 'K Total, Poisson',  color: '#2dd4bf', bg: 'rgba(20,184,166,0.08)',  border: 'rgba(20,184,166,0.25)',  desc: 'Expected Ks = (K/9 ÷ 9) × estimated innings × lineup K-rate. Result compared against the FanDuel K line to surface over/under probability.' },
             ].map(m => (
               <div key={m.title} className="rounded-2xl p-5" style={{ background: m.bg, border: `1px solid ${m.border}` }}>
                 <p className="text-sm font-bold mb-2" style={{ color: m.color }}>{m.title}</p>
@@ -1239,7 +1249,7 @@ const MLBEdgePro: React.FC = () => {
               {timeline.map((item, i) => (
                 <motion.li key={item.phase} variants={fade} className="relative pl-8">
                   <div className="absolute top-1 left-0 h-4 w-4 rounded-full border-2 border-primary bg-primary/20" aria-hidden />
-                  <h4 className="font-display text-base font-semibold text-slate-900 dark:text-white">Phase {i + 1} — {item.phase}</h4>
+                  <h4 className="font-display text-base font-semibold text-slate-900 dark:text-white">Phase {i + 1}, {item.phase}</h4>
                   <p className="mt-1 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{item.desc}</p>
                 </motion.li>
               ))}
@@ -1257,7 +1267,7 @@ const MLBEdgePro: React.FC = () => {
           </motion.div>
           <motion.div variants={fade} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {[
-              { title: 'Statistical modeling is a design problem',    desc: 'Choosing the right distribution matters less than understanding what question you are asking. HR probability is a per-PA event — binomial. K totals are a rate over time — Poisson.' },
+              { title: 'Statistical modeling is a design problem',    desc: 'Choosing the right distribution matters less than understanding what question you are asking. HR probability is a per-PA event, binomial. K totals are a rate over time, Poisson.' },
               { title: 'Stale data kills trust immediately',           desc: "The biggest source of bugs was yesterday's data appearing as today's. Date-keyed caches, UNIQUE constraints, and check-before-insert are now defaults in every project." },
               { title: 'Regression to the mean is underrated',        desc: 'Raw scores had teams at 80%+ win probability. Capping at 72% and regressing toward 50% made predictions more accurate and more honest about real variance.' },
               { title: 'UX and data model cannot be separate passes', desc: 'Building the dark theme and data model together forced better decisions. The UI shaped which fields the backend needed to return, and vice versa.' },
@@ -1305,7 +1315,7 @@ const MLBEdgePro: React.FC = () => {
                     Your MLB betting edge.<br /><span style={{ color: '#FF7828' }}>Every day.</span>
                   </h3>
                   <p className="mt-3 text-sm text-white/50 leading-relaxed max-w-sm">
-                    Data-driven game predictions, prop analysis, and edge reports — built for serious MLB bettors who want every advantage.
+                    Data-driven game predictions, prop analysis, and edge reports, built for serious MLB bettors who want every advantage.
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {['Win Prob 67%','Edge Score 91/100','HR Prop 42%'].map(t => (
@@ -1315,7 +1325,7 @@ const MLBEdgePro: React.FC = () => {
                 </div>
                 <div className="flex-shrink-0 w-full sm:w-64 space-y-2">
                   {[
-                    'Full game schedule — free forever',
+                    'Full game schedule, free forever',
                     'Live scores & win predictions',
                     'Stadium weather conditions',
                   ].map(b => (
@@ -1332,10 +1342,10 @@ const MLBEdgePro: React.FC = () => {
           </motion.div>
 
           <motion.div variants={fade} className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            <StatCard value="13"    label="Paying subscribers" sub="Free → Edge Pro funnel" />
-            <StatCard value="$4.99" label="Edge Pro / month"   sub="cancel anytime" />
-            <StatCard value="2"     label="Sports covered"     sub="MLB + World Cup 2026" />
-            <StatCard value="1"     label="Solo developer"     sub="eng, product & support" />
+            <StatCard value="Paid"  label="Fan & Pro tiers"    sub="$4.99 & $14.99 / mo" />
+            <StatCard value="4"     label="Sports covered"     sub="MLB · NBA · NFL · Soccer" />
+            <StatCard value="30s"   label="Live tracker refresh" sub="drives, shots, xG" />
+            <StatCard value="1"     label="Founder & developer" sub="eng, product & support" />
           </motion.div>
         </motion.div>
 
@@ -1348,13 +1358,13 @@ const MLBEdgePro: React.FC = () => {
             <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-3">Up and running in 60 seconds</h2>
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-8">
               No app store, no download. The web funnel is built to get someone from landing page to a
-              live prediction in under a minute — free, no credit card required.
+              live prediction in under a minute, free, no credit card required.
             </p>
           </motion.div>
           <motion.div variants={stagger} className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {[
-              { Icon: UserPlus,  n: '01', title: 'Create your free account', desc: 'Sign up in seconds with email. No credit card, no commitment — instantly on the free plan.' },
-              { Icon: CircleDot, n: '02', title: "See today's full slate",   desc: 'Every game, live score, win prediction, and weather condition — free, every day.' },
+              { Icon: UserPlus,  n: '01', title: 'Create your free account', desc: 'Sign up in seconds with email. No credit card, no commitment, instantly on the free plan.' },
+              { Icon: CircleDot, n: '02', title: "See today's full slate",   desc: 'Every game, live score, win prediction, and weather condition, free, every day.' },
               { Icon: Zap,       n: '03', title: 'Upgrade for the full edge', desc: "Unlock the Prop Builder, Edge Report, and full matchup analysis for $4.99/mo." },
             ].map(({ Icon, n, title, desc }) => (
               <motion.div key={n} variants={fade} className="card-base p-5 text-center">
@@ -1378,15 +1388,15 @@ const MLBEdgePro: React.FC = () => {
             <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-4">A great model trapped in a phone app doesn't pay the bills</h2>
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
               The iOS app proved the prediction engine worked, but an App Store listing has no SEO, no
-              shareable links, and no way to try before installing. To turn MLB Edge Pro into something
-              people would actually pay for, it needed to live on the web — discoverable, linkable, and
+              shareable links, and no way to try before installing. To turn Edge Pro into something
+              people would actually pay for, it needed to live on the web, discoverable, linkable, and
               billable without Apple in the loop.
             </p>
           </motion.div>
           <motion.div variants={fade} className="mt-6 card-base p-6 border-l-2 border-l-primary">
             <p className="text-slate-700 dark:text-slate-300 leading-relaxed text-sm">
               The goal: a free tier good enough to prove the model, and a paid tier clear enough that people
-              upgrade without a sales pitch. Everything downstream — pricing, billing, feature gating — got
+              upgrade without a sales pitch. Everything downstream, pricing, billing, feature gating, got
               rebuilt around that one funnel.
             </p>
           </motion.div>
@@ -1440,7 +1450,7 @@ const MLBEdgePro: React.FC = () => {
               <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-4">A chat analyst, not just a stat table</h2>
               <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
                 Raw stat tables weren't enough for casual users. Edge AI is a Claude-powered chat analyst
-                with live game context — ask it about any matchup in plain language and it reasons over
+                with live game context, ask it about any matchup in plain language and it reasons over
                 the same data the model uses, with a Groq fallback tier for reliability.
               </p>
               <div className="flex flex-wrap gap-2">
@@ -1456,7 +1466,7 @@ const MLBEdgePro: React.FC = () => {
                     Is Judge a good HR prop tonight vs a lefty?
                   </div>
                   <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-white/[0.06] px-3.5 py-2 text-xs text-white/70 leading-relaxed">
-                    Yes — his HR/PA vs LHP is well above league average and the starter has a high fly-ball
+                    Yes, his HR/PA vs LHP is well above league average and the starter has a high fly-ball
                     rate. Edge score: 78/100. Wind is blowing out at 8mph, which adds a small boost.
                   </div>
                 </div>
@@ -1473,7 +1483,7 @@ const MLBEdgePro: React.FC = () => {
             <SectionLabel>Under the Hood</SectionLabel>
             <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-2">Same engine, now over tRPC</h2>
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-              The web app doesn't run a second model — it calls the same weighted-scoring, binomial, and
+              The web app doesn't run a second model, it calls the same weighted-scoring, binomial, and
               Poisson pipeline through type-safe tRPC procedures instead of a React Native hook.
             </p>
           </motion.div>
@@ -1523,7 +1533,7 @@ const MLBEdgePro: React.FC = () => {
             <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-4">Pricing took three tries</h2>
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
               The monetization funnel was the least "designed" and most "iterated" part of the whole
-              product — every version shipped, got used, and got simplified.
+              product, every version shipped, got used, and got simplified.
             </p>
           </motion.div>
           <motion.div variants={fade}>
@@ -1534,7 +1544,7 @@ const MLBEdgePro: React.FC = () => {
               { title: 'Cross-device sync',   desc: 'The bet tracker started in localStorage. Once people asked to check a slip on their phone after building it on desktop, it moved to Supabase.' },
               { title: 'Billing rebuilt once', desc: "The first checkout used Clerk's built-in billing. It broke in production, so the upgrade flow was rebuilt on Stripe checkout directly, with hardened checks to stop false 404s." },
               { title: 'Real odds, not just the model', desc: 'FanDuel lines via The Odds API were added after realizing a model output means nothing without the real sportsbook number next to it.' },
-              { title: 'Retention beyond baseball', desc: 'A single-sport product loses subscribers in the offseason — FIFA World Cup 2026 coverage was added specifically to keep Edge Pro useful (and billed) year-round.' },
+              { title: 'Retention beyond baseball', desc: 'A single-sport product loses subscribers in the offseason, FIFA World Cup 2026 coverage was added specifically to keep Edge Pro useful (and billed) year-round.' },
             ].map(item => (
               <div key={item.title} className="card-base p-5">
                 <h4 className="font-display text-sm font-semibold text-slate-900 dark:text-white mb-2">{item.title}</h4>
@@ -1558,7 +1568,7 @@ const MLBEdgePro: React.FC = () => {
               {webTimeline.map((item, i) => (
                 <motion.li key={item.phase} variants={fade} className="relative pl-8">
                   <div className="absolute top-1 left-0 h-4 w-4 rounded-full border-2 border-primary bg-primary/20" aria-hidden />
-                  <h4 className="font-display text-base font-semibold text-slate-900 dark:text-white">Phase {i + 1} — {item.phase}</h4>
+                  <h4 className="font-display text-base font-semibold text-slate-900 dark:text-white">Phase {i + 1}, {item.phase}</h4>
                   <p className="mt-1 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{item.desc}</p>
                 </motion.li>
               ))}
@@ -1576,10 +1586,10 @@ const MLBEdgePro: React.FC = () => {
           </motion.div>
           <motion.div variants={fade} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {[
-              { title: 'Billing is a feature, not a checkbox',        desc: "Getting Stripe checkout right — trial states, webhook edge cases, plan changes — took more iteration than any UI screen." },
+              { title: 'Billing is a feature, not a checkbox',        desc: "Getting Stripe checkout right, trial states, webhook edge cases, plan changes, took more iteration than any UI screen." },
               { title: 'A simpler price beats a clever one',          desc: 'The 3-tier Free/Fan/Pro matrix looked good on a pricing page and confused people in practice. One paid plan converts better than three.' },
-              { title: 'Ship the funnel before the polish',           desc: 'Landing page, sign-up, and paywall shipped before half the dashboard did — you learn faster from who pays than from who looks.' },
-              { title: 'Retention is a roadmap decision',             desc: 'Adding a second sport was a business decision disguised as a feature request — churn during the MLB offseason forced it.' },
+              { title: 'Ship the funnel before the polish',           desc: 'Landing page, sign-up, and paywall shipped before half the dashboard did, you learn faster from who pays than from who looks.' },
+              { title: 'Retention is a roadmap decision',             desc: 'Adding a second sport was a business decision disguised as a feature request, churn during the MLB offseason forced it.' },
             ].map(item => (
               <div key={item.title} className="card-base p-5">
                 <h4 className="font-display text-sm font-semibold text-slate-900 dark:text-white mb-2">{item.title}</h4>
@@ -1595,11 +1605,12 @@ const MLBEdgePro: React.FC = () => {
             <SectionLabel>What's Next</SectionLabel>
             <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-4">Still building</h2>
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-              Growing past 13 subscribers means better SEO on the marketing pages, an NBA model reusing the
-              same tRPC procedures, and email digests for daily edge picks.
+              NBA, NFL and soccer models are already live, reusing the same tRPC procedures. Next up: finishing
+              the React Native iOS app, email digests for daily edge picks, better SEO on the marketing pages,
+              and a referral program to grow the subscriber base.
             </p>
             <div className="flex flex-wrap gap-3 mb-8">
-              {['NBA model','Email digests','SEO content','Referral program','Historical accuracy by player'].map(item => (
+              {['iOS app','Email digests','SEO content','Referral program','Historical accuracy by player'].map(item => (
                 <span key={item} className="chip">{item}</span>
               ))}
             </div>
@@ -1607,7 +1618,7 @@ const MLBEdgePro: React.FC = () => {
           <motion.div variants={fade} className="card-base p-8 text-center border-l-2 border-l-primary">
             <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white mb-2">Try the web app free</h3>
             <p className="text-sm text-slate-600 dark:text-slate-400 mb-5 max-w-md mx-auto">
-              Full schedule, live scores, and win predictions — free, no credit card required.
+              Full schedule, live scores, and win predictions, free, no credit card required.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <a href="https://mlbedgepro.dev" target="_blank" rel="noopener noreferrer"

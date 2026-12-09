@@ -41,9 +41,9 @@ function DiagramWrap({ title, children }: { title: string; children: React.React
 
 const bookingSteps = [
   { n: '01', color: '#f87171', Icon: Scissors, title: 'Pick a Service',
-    desc: 'Haircut, beard trim, kids cut — with price + duration shown upfront.' },
+    desc: 'Haircut, beard trim, kids cut, with price + duration shown upfront.' },
   { n: '02', color: '#94a3b8', Icon: User, title: 'Choose a Barber',
-    desc: 'Photo, name, specialty — or "any available" for fastest slot.' },
+    desc: 'Photo, name, specialty, or "any available" for fastest slot.' },
   { n: '03', color: '#94a3b8', Icon: CalendarClock, title: 'Date + Time',
     desc: 'Real-time slot availability within business hours. No double booking.' },
   { n: '04', color: '#4ade80', Icon: Users, title: 'Name + Phone',
@@ -118,7 +118,7 @@ function SystemArchitectureDiagram() {
 
 const timeline = [
   { phase: 'Brand + Marketing Site', desc: 'Hero with cinematic imagery, team profiles with barber headshots, services/pricing, Instagram gallery, Google reviews. Strong "Book Now" CTAs throughout.' },
-  { phase: 'Booking Flow', desc: '4-step guided flow: service, barber, real-time date/time slot, customer info. No account required — just name and phone.' },
+  { phase: 'Booking Flow', desc: '4-step guided flow: service, barber, real-time date/time slot, customer info. No account required, just name and phone.' },
   { phase: 'Staff Dashboard', desc: 'Day view per barber showing booked appointments and walk-ins in one place. Staff can add walk-ins on the spot, preventing double-booking and clarifying wait times.' },
   { phase: 'Square POS + Barber Management', desc: 'Square POS sync for transaction tracking, services CRUD, barber profile management, time-off blocking, staff account creation and permissions.' },
 ];
@@ -154,7 +154,7 @@ const HeadzAintReady: React.FC = () => {
             </h1>
             <p className="mt-4 text-lg leading-relaxed text-slate-600 dark:text-slate-400 max-w-2xl">
               A luxury-forward booking platform and staff dashboard for a Jackson Heights barbershop with a
-              loyal following — no online booking, no account required, no double bookings.
+              loyal following, no online booking, no account required, no double bookings.
             </p>
             <div className="mt-6 flex flex-wrap gap-4">
               <a href="https://headzaintready.com" target="_blank" rel="noopener noreferrer"
@@ -187,8 +187,7 @@ const HeadzAintReady: React.FC = () => {
             <SectionLabel>The Problem</SectionLabel>
             <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-4">A great reputation, no digital front door</h2>
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-              Headz Ain't Ready is a well-known barbershop in Jackson Heights, Queens with a loyal following —
-              but their digital presence didn't match the quality of their work. Customers had no way to book
+              Headz Ain't Ready is a well-known barbershop in Jackson Heights, Queens with a loyal following, but their digital presence didn't match the quality of their work. Customers had no way to book
               online, walk-in wait times were unpredictable, and staff had no central view of who was coming
               in. The goal: a luxury-forward digital experience that tells the brand story, removes booking
               friction, and gives barbers clarity on their day.
@@ -252,7 +251,7 @@ const HeadzAintReady: React.FC = () => {
               {timeline.map((item, i) => (
                 <motion.li key={item.phase} variants={fade} className="relative pl-8">
                   <div className="absolute top-1 left-0 h-4 w-4 rounded-full border-2" style={{ borderColor: ACCENT, background: `${ACCENT}33` }} aria-hidden />
-                  <h4 className="font-display text-base font-semibold text-slate-900 dark:text-white">Phase {i + 1} — {item.phase}</h4>
+                  <h4 className="font-display text-base font-semibold text-slate-900 dark:text-white">Phase {i + 1}, {item.phase}</h4>
                   <p className="mt-1 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{item.desc}</p>
                 </motion.li>
               ))}

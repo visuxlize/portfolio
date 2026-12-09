@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import {
-  ArrowLeft, ArrowRight, BarChart3, LayoutDashboard, Truck,
+  ArrowLeft, ArrowRight, BarChart3, LayoutDashboard,
   Scissors, Music2, Layout, GraduationCap, ShoppingBag,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
@@ -17,7 +17,7 @@ const stagger = {
 };
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
-  return <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-2">{children}</p>;
+  return <p className="eyebrow mb-3">{children}</p>;
 }
 
 type CaseStudy = {
@@ -33,11 +33,11 @@ type CaseStudy = {
 
 const featured: CaseStudy = {
   number: '01',
-  title: 'MLB Edge Pro',
+  title: 'Edge Pro',
   category: 'Featured',
   description:
-    'Solo-built MLB prediction platform — iOS app and web SaaS, statistical edge modeling, and a live paid subscriber base.',
-  tags: ['Startup · Co-Founder', 'Live · Paying subscribers'],
+    'Live sports analytics platform I founded and build solo, matchup-adjusted projections graded against DraftKings prop lines across MLB, NBA, NFL and soccer, with paid subscription tiers and an iOS app in development.',
+  tags: ['Startup · Founder & Sole Developer', 'Live · Paying subscribers'],
   path: '/mlb-edge-pro',
   icon: BarChart3,
   accent: '#FF7828',
@@ -56,16 +56,6 @@ const caseStudies: CaseStudy[] = [
   },
   {
     number: '03',
-    title: 'Brasena',
-    category: 'Wholesale Startup',
-    description: 'Wholesale meat delivery connecting distributors directly to restaurants and families in The Bronx.',
-    tags: ['Next.js', 'tRPC', 'Twilio'],
-    path: '/brasena',
-    icon: Truck,
-    accent: '#15803d',
-  },
-  {
-    number: '04',
     title: "Headz Ain't Ready",
     category: 'Booking Platform',
     description: 'Luxury barbershop booking flow and staff dashboard for a Jackson Heights shop with a loyal following.',
@@ -75,7 +65,7 @@ const caseStudies: CaseStudy[] = [
     accent: '#dc2626',
   },
   {
-    number: '05',
+    number: '04',
     title: 'Savage Entertainment',
     category: 'Events & Hospitality',
     description: 'Cinematic booking and payments platform turning word-of-mouth DJ bookings into a real online funnel.',
@@ -85,20 +75,20 @@ const caseStudies: CaseStudy[] = [
     accent: '#7c3aed',
   },
   {
-    number: '06',
+    number: '05',
     title: 'NCM Redesign',
     category: 'Design Concept',
-    description: "A full front-end redesign of New Castle Metal's site — clearer IA, unified nav, and a single conversion path.",
+    description: "A full front-end redesign of New Castle Metal's site, clearer IA, unified nav, and a single conversion path.",
     tags: ['React', 'Vite', 'Accessibility'],
     path: '/ncm',
     icon: Layout,
     accent: '#0284c7',
   },
   {
-    number: '07',
+    number: '06',
     title: 'Monarca Shopify CRO',
     category: 'Shopify CRO',
-    description: 'Working Shopify demo and conversion proposal for a DTC supplement brand — subscribe and save, bundle upsells, and PDP CRO built to win the build in-house.',
+    description: 'Working Shopify demo and conversion proposal for a DTC supplement brand, subscribe and save, bundle upsells, and PDP CRO built to win the build in-house.',
     tags: ['Shopify', 'CRO', 'Dawn Theme'],
     path: '/monarca',
     icon: ShoppingBag,
@@ -107,8 +97,8 @@ const caseStudies: CaseStudy[] = [
 ];
 
 const coursework: CaseStudy = {
-  number: '08',
-  title: 'Academic Projects — Coursework',
+  number: '07',
+  title: 'Academic Projects, Coursework',
   category: 'B.S. Software Development',
   description:
     'Four DeVry courses from Python OOP through a 5-person capstone team shipping a full-stack maintenance system with IEEE documentation.',
@@ -139,7 +129,7 @@ function FeaturedCard({ cs }: { cs: CaseStudy }) {
             >
               {cs.category}
             </span>
-            <span className="text-[11px] font-semibold text-white/30">Case Study {cs.number} / 08</span>
+            <span className="text-[11px] font-semibold text-white/30">Case Study {cs.number} / 07</span>
           </div>
           <div className="flex flex-col sm:flex-row sm:items-center gap-6">
             <div
@@ -179,7 +169,7 @@ function CaseCard({ cs }: { cs: CaseStudy }) {
   const navigate = useNavigate();
   const Icon = cs.icon;
   return (
-    <motion.div variants={fade} className="card-base flex h-full flex-col p-6">
+    <motion.div variants={fade} className="card-base card-interactive flex h-full flex-col p-6">
       <div className="flex items-start justify-between gap-3 mb-4">
         <div
           className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
@@ -187,7 +177,7 @@ function CaseCard({ cs }: { cs: CaseStudy }) {
         >
           <Icon size={19} style={{ color: cs.accent }} strokeWidth={1.8} />
         </div>
-        <span className="text-[11px] font-semibold text-slate-400">{cs.number} / 08</span>
+        <span className="text-[11px] font-semibold text-slate-400">{cs.number} / 07</span>
       </div>
       <p className="text-[10px] font-bold uppercase tracking-widest mb-1.5" style={{ color: cs.accent }}>{cs.category}</p>
       <h3 className="font-display text-base font-bold text-slate-900 dark:text-white mb-2">{cs.title}</h3>
@@ -229,11 +219,14 @@ const CaseStudiesIndex: React.FC = () => {
           <motion.div variants={fade}>
             <SectionLabel>Case Study</SectionLabel>
             <h1 className="font-display text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white md:text-5xl">
-              Case Studies
+              Case{' '}
+              <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-purple-400 bg-clip-text text-transparent">
+                Studies
+              </span>
             </h1>
             <p className="mt-4 text-lg leading-relaxed text-slate-600 dark:text-slate-400 max-w-2xl">
-              Full-stack developer building production tools — from internal retail ops to consumer booking apps,
-              analytics platforms, and wholesale delivery startups.
+              Full-stack developer building production tools, from a live sports analytics platform I founded,
+              to consumer booking apps, internal retail ops, and conversion work.
             </p>
           </motion.div>
 
@@ -252,7 +245,7 @@ const CaseStudiesIndex: React.FC = () => {
           </motion.div>
 
           <motion.div variants={fade} className="mt-6">
-            <div className="card-base p-6 sm:p-8">
+            <div className="card-base card-interactive p-6 sm:p-8">
               <div className="flex flex-col sm:flex-row sm:items-center gap-6">
                 <div
                   className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl"

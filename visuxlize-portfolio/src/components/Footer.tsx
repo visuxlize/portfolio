@@ -29,7 +29,7 @@ const Footer: React.FC = () => {
             <Linkedin size={18} strokeWidth={2} />
           </a>
           <a
-            href="mailto:mAndres1994@gmail.com"
+            href="mailto:mandres1994@gmail.com"
             className="text-slate-400 transition-colors hover:text-primary"
             aria-label="Email"
           >

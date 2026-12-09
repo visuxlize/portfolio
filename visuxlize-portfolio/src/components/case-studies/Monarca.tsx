@@ -60,18 +60,18 @@ const matrix = [
 ];
 
 const shopifyImplementation = [
-  { n: '01', Icon: Code2, code: 'Custom OS 2.0 section — Liquid + JSON schema', outcome: 'Buy box, subscribe toggle, and price break render as one block, editable in the theme editor with no redeploy.' },
+  { n: '01', Icon: Code2, code: 'Custom OS 2.0 section, Liquid + JSON schema', outcome: 'Buy box, subscribe toggle, and price break render as one block, editable in the theme editor with no redeploy.' },
   { n: '02', Icon: Layers, code: 'Section blocks + settings schema', outcome: 'Trust row, founder story, and FAQ become merchant-editable modules, so copy changes don\'t need a developer.' },
-  { n: '03', Icon: Repeat, code: 'Subscriptions app — Selling Plan API', outcome: 'The subscribe and save discount recalculates live in the DOM the instant the buyer toggles it.' },
+  { n: '03', Icon: Repeat, code: 'Subscriptions app, Selling Plan API', outcome: 'The subscribe and save discount recalculates live in the DOM the instant the buyer toggles it.' },
   { n: '04', Icon: PackagePlus, code: 'Bundle app + custom price logic', outcome: 'Starter Ritual prices as one set, not three line items, protecting margin on the hero product.' },
   { n: '05', Icon: Smartphone, code: 'Vanilla JS, no framework', outcome: 'The sticky mobile add-to-cart bar stays inside Dawn\'s performance budget.' },
-  { n: '06', Icon: LineChart, code: 'Section-level script tags — GA4 + Meta', outcome: 'Every add-to-cart and subscribe toggle fires a typed event, split by one-time vs. subscription.' },
+  { n: '06', Icon: LineChart, code: 'Section-level script tags, GA4 + Meta', outcome: 'Every add-to-cart and subscribe toggle fires a typed event, split by one-time vs. subscription.' },
 ];
 
 const abTest = [
   { label: 'Hypothesis', detail: 'Pre-selecting subscribe and save, instead of one-time, lifts the subscription rate without hurting overall conversion or refund rate.' },
   { label: 'Variants', detail: 'Control A: one-time purchase pre-selected. Variant B: subscribe and save pre-selected. Split 50/50, held per visitor across their visit.' },
-  { label: 'Primary metric', detail: 'Subscription rate — subscription orders divided by total orders.' },
+  { label: 'Primary metric', detail: 'Subscription rate, subscription orders divided by total orders.' },
   { label: 'Guardrails', detail: 'Overall conversion rate, average order value, and 30-day refund or cancel rate. A win means the primary moves while none of these move against it.' },
   { label: 'Duration & stopping rule', detail: 'Run until each arm hits its sample size, or a fixed two-week window, whichever is later. No stopping early on a lucky swing.' },
   { label: 'Reading the result', detail: 'A two-proportion significance check. Ship the variant only if the lift is statistically real and big enough to matter, with guardrails intact.' },

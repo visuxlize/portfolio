@@ -50,7 +50,7 @@ const Header: React.FC<HeaderProps> = ({ isDark, toggleDark }) => {
     { label: "Let's Talk",   action: () => goSection('contact') },
   ];
 
-  const caseStudyRoutes = ['/case-studies', '/mlb-edge-pro', '/brooklinen', '/brasena', '/headz', '/savage', '/ncm', '/coursework'];
+  const caseStudyRoutes = ['/case-studies', '/mlb-edge-pro', '/brooklinen', '/headz', '/savage', '/ncm', '/monarca', '/coursework'];
   const isCaseStudyRoute = caseStudyRoutes.some((r) => location.pathname === r || location.pathname.startsWith(r + '/'));
 
   return (
@@ -76,9 +76,9 @@ const Header: React.FC<HeaderProps> = ({ isDark, toggleDark }) => {
                 key={label}
                 type="button"
                 onClick={action}
-                className={`font-sans text-sm font-medium transition-colors hover:text-primary ${
+                className={`nav-link font-sans text-sm font-medium transition-colors hover:text-primary ${
                   label === 'Case Studies' && isCaseStudyRoute
-                    ? 'text-primary'
+                    ? 'text-primary is-active'
                     : 'text-slate-600 dark:text-slate-400'
                 }`}
               >

@@ -43,9 +43,9 @@ function DiagramWrap({ title, children }: { title: string; children: React.React
 }
 
 const before = [
-  'Single flat page — no clear service breakdown',
+  'Single flat page, no clear service breakdown',
   'Roofing systems, wall panels, and fabrication all blended together',
-  'No project gallery — no visual proof of past installations',
+  'No project gallery, no visual proof of past installations',
   'No clear "request a quote" path',
   'Not mobile-responsive',
   'No manufacturer-partner credibility signals',
@@ -55,7 +55,7 @@ const after = [
   'Home with hero + "Request a Quote" CTA',
   'Services split: Standing Seam Roofing, Perimeter Metal Systems, Wall Panels, Custom Fabrication',
   'Project gallery organized by region and building type',
-  'Manufacturer partner strip — Drexel Metals, Pac-Clad, Versico, Una-Clad, VMZinc',
+  'Manufacturer partner strip, Drexel Metals, Pac-Clad, Versico, Una-Clad, VMZinc',
   '1 unified nav, sticky on scroll',
   'Mobile-first, fully responsive',
 ];
@@ -65,7 +65,7 @@ function IADiagram() {
     <DiagramWrap title="Information Architecture Overhaul">
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-widest text-rose-400 mb-3">Before — Original Site</p>
+          <p className="text-[10px] font-bold uppercase tracking-widest text-rose-400 mb-3">Before, Original Site</p>
           <ul className="space-y-2">
             {before.map((b) => (
               <li key={b} className="flex items-start gap-2.5 rounded-lg border border-rose-500/20 bg-rose-500/[0.06] px-3 py-2 text-[11.5px] text-white/60 leading-snug">
@@ -76,7 +76,7 @@ function IADiagram() {
           </ul>
         </div>
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-widest text-emerald-400 mb-3">After — Redesigned IA</p>
+          <p className="text-[10px] font-bold uppercase tracking-widest text-emerald-400 mb-3">After, Redesigned IA</p>
           <ul className="space-y-2">
             {after.map((a) => (
               <li key={a} className="flex items-start gap-2.5 rounded-lg border border-emerald-500/20 bg-emerald-500/[0.06] px-3 py-2 text-[11.5px] text-white/60 leading-snug">
@@ -92,12 +92,12 @@ function IADiagram() {
 }
 
 const designDecisions = [
-  { Icon: Type,       title: 'Typography',       desc: 'Proxima Nova — an industrial-clean sans-serif that stays legible at a glance for spec sheets and mobile job-site viewing.' },
-  { Icon: Palette,    title: 'Color',             desc: 'Steel gray with a blue accent — institutional credibility, high contrast for outdoor and jobsite viewing conditions.' },
+  { Icon: Type,       title: 'Typography',       desc: 'Proxima Nova, an industrial-clean sans-serif that stays legible at a glance for spec sheets and mobile job-site viewing.' },
+  { Icon: Palette,    title: 'Color',             desc: 'Steel gray with a blue accent, institutional credibility, high contrast for outdoor and jobsite viewing conditions.' },
   { Icon: Smartphone, title: 'Mobile First',      desc: 'Most contractors and facility managers check specs and project photos on a phone, on site. The redesign starts there.' },
-  { Icon: Target,     title: 'Single CTA',        desc: 'Every service page funnels to one primary action — Request a Quote. No competing CTAs.' },
+  { Icon: Target,     title: 'Single CTA',        desc: 'Every service page funnels to one primary action, Request a Quote. No competing CTAs.' },
   { Icon: LayoutGrid, title: 'Project Gallery',   desc: 'Real installed-project photography organized by roofing system and building type, not stock imagery.' },
-  { Icon: Eye,        title: 'Accessibility',     desc: 'WCAG AA color contrast, semantic HTML, ARIA labels on all interactive elements — credibility for institutional and municipal clients.' },
+  { Icon: Eye,        title: 'Accessibility',     desc: 'WCAG AA color contrast, semantic HTML, ARIA labels on all interactive elements, credibility for institutional and municipal clients.' },
 ];
 
 const NCMRedesign: React.FC = () => {
@@ -131,7 +131,7 @@ const NCMRedesign: React.FC = () => {
             </h1>
             <p className="mt-4 text-lg leading-relaxed text-slate-600 dark:text-slate-400 max-w-2xl">
               A front-end redesign concept for New Castle Metal, the Northeast's metal roofing and fabrication
-              provider — clearer service categorization, a real project gallery, and a single path to request
+              provider, clearer service categorization, a real project gallery, and a single path to request
               a quote.
             </p>
             <div className="mt-6 flex flex-wrap gap-4">
@@ -167,7 +167,7 @@ const NCMRedesign: React.FC = () => {
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
               New Castle Metal fabricates and installs standing seam roofing, perimeter metal systems, wall
               panels, and custom fabrication work for commercial and institutional buildings across the
-              Northeast — but the original site presented all of it as one undifferentiated page. Contractors
+              Northeast, but the original site presented all of it as one undifferentiated page. Contractors
               and architects had no organized way to browse services, no project gallery to build confidence
               in the work, and no clear path to request a quote. The redesign focused on three things: clarity
               of navigation, a single conversion path, and a visual identity that earns the trust of the
@@ -230,7 +230,7 @@ const NCMRedesign: React.FC = () => {
           <motion.div variants={fade} className="card-base p-8 text-center border-l-2" style={{ borderLeftColor: ACCENT }}>
             <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white mb-2">See the redesign live</h3>
             <p className="text-sm text-slate-600 dark:text-slate-400 mb-5 max-w-md mx-auto">
-              A static front-end concept deployed to GitHub Pages — no live backend or lead capture.
+              A static front-end concept deployed to GitHub Pages, no live backend or lead capture.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <a href="https://visuxlize.github.io/NCMRedesign/" target="_blank" rel="noopener noreferrer"

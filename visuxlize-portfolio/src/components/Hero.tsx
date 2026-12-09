@@ -3,31 +3,31 @@ import { motion } from 'framer-motion';
 
 const focusAreas = [
   {
+    chip: 'Founder of Edge Pro',
+    gradientWord: 'real',
+    typingText: 'Founder and sole developer of Edge Pro, a live sports analytics platform.',
+  },
+  {
     chip: 'Full-Stack Developer',
     gradientWord: 'thoughtful',
-    typingText: 'React, TypeScript, Node — full-stack with a design eye.',
+    typingText: 'React, TypeScript, Next.js. Full-stack, end to end.',
   },
   {
     chip: 'UX/UI Designer',
     gradientWord: 'beautiful',
-    typingText: 'Figma, design systems, UX research — interfaces that delight.',
-  },
-  {
-    chip: 'Photographer',
-    gradientWord: 'visual',
-    typingText: 'Composition, light, and story — through the lens.',
+    typingText: 'Figma, design systems, UX research. Interfaces that delight.',
   },
 ];
 
 /** Tagline typing speed (unchanged). */
 const TYPE_MS = 42;
-/** Headline gradient word — slower so it reads clearly. */
+/** Headline gradient word, slower so it reads clearly. */
 const GRADIENT_TYPE_MS = 105;
 /** After the gradient word finishes, blink the caret for this long, then auto-advance (does not wait for tagline). */
 const GRADIENT_POST_TYPE_MS = 2500;
 
 type SnakeDotGridProps = {
-  /** Content column — snakes stay out of this rect (canvas coordinates). */
+  /** Content column, snakes stay out of this rect (canvas coordinates). */
   excludeRef: React.RefObject<HTMLElement | null>;
 };
 
@@ -281,7 +281,7 @@ const Hero: React.FC = () => {
     };
   }, [activeIndex]);
 
-  /** Auto-advance when the headline word is done + blink pause — independent of tagline typing. */
+  /** Auto-advance when the headline word is done + blink pause, independent of tagline typing. */
   useEffect(() => {
     const word = focusAreas[activeIndex].gradientWord;
     if (word.length === 0) return;
@@ -315,6 +315,17 @@ const Hero: React.FC = () => {
         aria-hidden
       />
 
+      <motion.div
+        className="pointer-events-none absolute bottom-[-140px] left-[-120px] z-[1] h-[460px] w-[460px] rounded-full opacity-40 blur-3xl dark:opacity-90"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(6,182,212,0.16) 0%, rgba(168,85,247,0.1) 55%, transparent 72%)',
+        }}
+        animate={{ scale: [1.05, 1, 1.05], opacity: [0.35, 0.6, 0.35] }}
+        transition={{ duration: 13, ease: 'easeInOut', repeat: Infinity }}
+        aria-hidden
+      />
+
       <div
         ref={heroBodyRef}
         className="relative z-10 mx-auto w-full max-w-5xl px-8 py-24 md:px-16"
@@ -322,6 +333,16 @@ const Hero: React.FC = () => {
         <p className="mb-6 text-sm font-normal tracking-wide text-slate-600 dark:text-slate-400">
           Hi, I&apos;m{' '}
           <strong className="font-semibold text-slate-900 dark:text-white">Andres Marte</strong> ·{' '}
+          Founder &amp; developer of{' '}
+          <a
+            href="https://mlbedgepro.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-cyan-600 transition-colors hover:text-cyan-500 dark:text-cyan-400 dark:hover:text-cyan-300"
+          >
+            Edge Pro
+          </a>{' '}
+          ·{' '}
           <a
             href="https://github.com/visuxlize"
             target="_blank"
@@ -376,8 +397,8 @@ const Hero: React.FC = () => {
               onClick={() => setActiveIndex(i)}
               className={
                 i === activeIndex
-                  ? 'px-5 py-2 rounded-full border text-sm font-medium transition-all duration-300 border-teal-500/70 bg-teal-950/60 text-teal-300'
-                  : 'px-5 py-2 rounded-full border text-sm font-medium transition-all duration-300 border-white/10 text-slate-400 hover:border-white/25 hover:text-slate-300'
+                  ? 'px-5 py-2 rounded-full border text-sm font-medium transition-all duration-300 border-primary/50 bg-primary/10 text-primary shadow-[0_0_22px_rgba(6,182,212,0.25)] dark:text-primary-light'
+                  : 'px-5 py-2 rounded-full border text-sm font-medium transition-all duration-300 border-[var(--border)] text-slate-500 hover:border-primary/40 hover:text-primary dark:text-slate-400 dark:hover:text-primary-light'
               }
             >
               {area.chip}

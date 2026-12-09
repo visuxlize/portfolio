@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import type { LucideIcon } from 'lucide-react';
-import { Code2, Layers, Server, Palette, Shield, Wrench, Cloud } from 'lucide-react';
+import { Code2, Layers, Server, Palette, Cpu, Wrench, Workflow } from 'lucide-react';
 
 const languages = [
   { label: 'Spanish', level: 'Native' },
@@ -18,17 +18,27 @@ const softSkills = [
   'Dealing with Ambiguity',
 ];
 
-/** Your stack — same structure as the reference UI (category cards + bullet rows). */
+/** Your stack, same structure as the reference UI (category cards + bullet rows). */
 const techCategories: { title: string; icon: LucideIcon; items: string[] }[] = [
   {
     title: 'Frontend',
     icon: Layers,
-    items: ['React', 'TypeScript', 'Tailwind CSS', 'Next.js', 'Framer Motion'],
+    items: ['React', 'TypeScript', 'Next.js', 'React Native', 'Tailwind CSS'],
   },
   {
     title: 'Backend',
     icon: Server,
-    items: ['Node.js', 'Express', 'PostgreSQL', 'REST APIs', 'Python'],
+    items: ['Node.js', 'Python', 'FastAPI', 'PostgreSQL', 'SQL'],
+  },
+  {
+    title: 'Integrations',
+    icon: Wrench,
+    items: ['Stripe', 'Clerk', 'Square', 'DraftKings odds', 'Google Apps Script'],
+  },
+  {
+    title: 'AI tooling',
+    icon: Cpu,
+    items: ['LangChain', 'LlamaIndex', 'RAG', 'Claude API', 'AI-assisted dev'],
   },
   {
     title: 'Design',
@@ -36,19 +46,9 @@ const techCategories: { title: string; icon: LucideIcon; items: string[] }[] = [
     items: ['Figma', 'UX Research', 'Wireframing', 'Design Systems', 'Prototyping'],
   },
   {
-    title: 'Security',
-    icon: Shield,
-    items: ['Network Security', 'OWASP', 'Secure Coding', 'Linux', 'Ethical Hacking'],
-  },
-  {
-    title: 'Dev & tooling',
-    icon: Wrench,
-    items: ['Git', 'VS Code', 'npm', 'Chrome DevTools', 'Testing basics'],
-  },
-  {
-    title: 'Deploy',
-    icon: Cloud,
-    items: ['Vercel', 'Netlify', 'GitHub Pages'],
+    title: 'Operations',
+    icon: Workflow,
+    items: ['Team Leadership', 'Scheduling & Labor', 'Process Design', 'Monday.com'],
   },
 ];
 
@@ -81,7 +81,7 @@ function TechCard({
   return (
     <motion.article
       variants={skillCardVariants}
-      className="skills-dot-panel rounded-2xl border border-[var(--elevated-border)] bg-[var(--elevated)] p-5 shadow-[0_1px_2px_rgba(15,23,42,0.06)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
+      className="skills-dot-panel card-interactive rounded-2xl border border-[var(--elevated-border)] bg-[var(--elevated)] p-5 shadow-[0_1px_2px_rgba(15,23,42,0.06)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
     >
       <p className="mb-4 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-cyan-600 dark:text-cyan-400">
         <Icon className="h-3.5 w-3.5 text-cyan-600/90 dark:text-cyan-400/90" strokeWidth={2} aria-hidden />
@@ -126,31 +126,29 @@ const About: React.FC = () => {
 
           <div className="min-w-0 flex-1 space-y-5 text-left md:space-y-6">
             <header>
-              <p className="text-sm font-semibold uppercase tracking-widest text-primary">
-                ABOUT ME
-              </p>
-              <h2 className="mt-2 font-display text-3xl font-bold text-slate-900 dark:text-white md:text-4xl lg:text-[2.75rem] lg:leading-tight">
-                Who I Am
+              <p className="eyebrow">ABOUT ME</p>
+              <h2 className="mt-3 font-display text-3xl font-bold text-slate-900 dark:text-white md:text-4xl lg:text-[2.75rem] lg:leading-tight">
+                Who I{' '}
+                <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-purple-400 bg-clip-text text-transparent">
+                  Am
+                </span>
               </h2>
             </header>
             <p className="text-lg leading-relaxed text-slate-600 dark:text-slate-400 md:text-xl md:leading-relaxed">
-              I&apos;m a software engineering student at DeVry University with a background in
-              architecture and UX/UI design. I transitioned from designing physical spaces to
-              building digital ones — which means I approach every project thinking about structure,
-              usability, and the people who will use it. I&apos;m particularly interested in the
-              intersection of cybersecurity and frontend development, with working knowledge of
-              backend systems and architecture.
+              I&apos;m a full-stack developer and the founder and sole developer of{' '}
+              <span className="font-semibold text-slate-900 dark:text-white">Edge Pro</span>{' '}
+              (mlbedgepro.dev), a live sports analytics and betting-research platform I&apos;ve grown
+              from an MLB tool into NBA, NFL and soccer coverage with paying subscription tiers. I own
+              the whole thing, the projection models, the live trackers, Stripe billing and Clerk
+              auth, the iOS app, and the business around it. I&apos;m finishing a B.S. in Software
+              Development at DeVry, with a background in architecture and UX/UI design that shapes how
+              I think about structure, usability, and the people who use what I build.
             </p>
             <p className="text-lg leading-relaxed text-slate-600 dark:text-slate-400 md:text-xl md:leading-relaxed">
-              I&apos;m also a Store Leader at Brooklinen, running day-to-day retail operations,
-              scheduling, staffing, traffic, and store performance. That floor-level ops experience
-              is exactly what pushed me to prototype{' '}
-              <span className="font-semibold text-slate-900 dark:text-white">Brooklinen Backstage</span>,
-              a proof-of-concept internal tool exploring how store scheduling and time-off tracking
-              could be unified into one system. The idea that actually stuck was simpler,
-              consolidating the store's scattered Google Sheets into two automated sheets the team
-              uses today. I like sitting at that intersection, understanding a process from the
-              floor up, then writing the software that actually simplifies it.
+              I also manage Brooklinen&apos;s Williamsburg store, running day-to-day operations, staffing, scheduling, sales goals, and store performance. That floor-level ops
+              experience is exactly where my software comes from: I consolidated the store&apos;s
+              scattered Google Sheets into two automated Google Apps Script tools now used across all
+              8 Brooklinen stores. I&apos;m most useful where operations and software overlap, spotting the manual work, then building the thing that removes it.
             </p>
           </div>
         </motion.div>

@@ -156,7 +156,7 @@ const SavageEntertainment: React.FC = () => {
             </h1>
             <p className="mt-4 text-lg leading-relaxed text-slate-600 dark:text-slate-400 max-w-2xl">
               A cinematic, high-contrast booking platform for a DJ and events brand that previously ran
-              entirely on word of mouth and social DMs — now discoverable, bookable, and payable online.
+              entirely on word of mouth and social DMs, now discoverable, bookable, and payable online.
             </p>
             <div className="mt-6 flex flex-wrap gap-4">
               <a href="https://savage-entertainment-and-hospitalit.vercel.app" target="_blank" rel="noopener noreferrer"
@@ -191,7 +191,7 @@ const SavageEntertainment: React.FC = () => {
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
               Savage Entertainment Group was landing bookings entirely through word of mouth and social DMs.
               No website, no pricing, no online booking. Every potential client hit a dead end. The goal: a
-              site that matches the brand's energy — high-contrast, cinematic, confident — while doing real
+              site that matches the brand's energy, high-contrast, cinematic, confident, while doing real
               business work: taking bookings, collecting payments, and showing up in search results.
             </p>
           </motion.div>

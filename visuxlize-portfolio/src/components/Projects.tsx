@@ -16,38 +16,29 @@ type Project = {
 
 const projects: Project[] = [
   {
-    title: 'MLB Edge Pro',
+    title: 'Edge Pro',
     description:
-      'MLB prediction and parlay platform, live on iOS and web — win probability model, HR/hit/K predictions using Poisson + binomial statistics, FanDuel prop edge detection, historical accuracy tracking, and a full Carbon Dark UI.',
-    tags: ['Next.js', 'tRPC', 'Stripe', 'React Native', 'TypeScript'],
+      'Live sports analytics platform I founded and build solo, matchup-adjusted projections graded against DraftKings prop lines, line-movement tracking, and 30-second live trackers across MLB, NBA, NFL and 10 soccer leagues. Paid Fan/Pro tiers on Stripe, with a React Native iOS app in development.',
+    tags: ['Next.js', 'Stripe', 'Clerk', 'React Native', 'TypeScript'],
     githubUrl: 'https://github.com/visuxlize/MLBEdgePro',
     liveUrl: 'https://mlbedgepro.dev',
     gradient: 'from-rose-500/20 to-red-600/20',
     caseStudyPath: '/mlb-edge-pro',
-    badge: 'In Progress',
+    badge: 'Founder',
   },
   {
     title: 'GB Maintenance Management System',
     description:
-      'Full-stack MMMS for GB Manufacturing — barcode scanning for equipment checkout/return, cross-warehouse materials search, supervisor dashboard. Built as a team using IEEE-830 SRS and IEEE-1016 SDD.',
+      'Full-stack MMMS for GB Manufacturing, barcode scanning for equipment checkout/return, cross-warehouse materials search, supervisor dashboard. Built as a team using IEEE-830 SRS and IEEE-1016 SDD.',
     tags: ['React 18', 'Django REST', 'PostgreSQL', 'JWT', 'Python'],
     githubUrl: 'https://github.com/visuxlize/Software-development-assignments',
     gradient: 'from-teal-500/20 to-cyan-600/20',
     caseStudyPath: '/coursework',
   },
   {
-    title: 'Brasena',
-    description:
-      'Wholesale meat logistics for the Bronx and beyond — marketing site, waitlist, and platform story for B2B and B2C. Ongoing product and engineering.',
-    tags: ['TypeScript', 'Next.js', 'Supabase'],
-    githubUrl: 'https://github.com/BrasenaInc/Brasena',
-    liveUrl: 'https://brasenabx.com/marketing',
-    gradient: 'from-emerald-500/20 to-green-600/20',
-  },
-  {
     title: 'Headz Aint Ready',
     description:
-      'Booking and marketing site for a Jackson Heights barbershop — public site, client booking, and shop operations. Live on a custom domain.',
+      'Booking and marketing site for a Jackson Heights barbershop, public site, client booking, and shop operations. Live on a custom domain.',
     tags: ['TypeScript', 'Next.js', 'Supabase'],
     githubUrl: 'https://github.com/visuxlize/Headz-Aint-Ready',
     liveUrl: 'https://headzaintready.com/',
@@ -56,7 +47,7 @@ const projects: Project[] = [
   {
     title: 'Savage Entertainment & Hospitality',
     description:
-      'Luxury events brand platform — cinematic marketing site, inquiries, booking flow, and an admin workspace for bookings, media, and content.',
+      'Luxury events brand platform, cinematic marketing site, inquiries, booking flow, and an admin workspace for bookings, media, and content.',
     tags: ['TypeScript', 'Next.js', 'Supabase', 'tRPC'],
     githubUrl: 'https://github.com/visuxlize/Savage-Entertainment-and-Hospitality',
     liveUrl: 'https://savage-entertainment-and-hospitalit.vercel.app',
@@ -75,7 +66,7 @@ const projects: Project[] = [
   {
     title: 'NCM Redesign',
     description:
-      'Redesign concept for the New Castle Metal website — front-end exploration and static deploy.',
+      'Redesign concept for the New Castle Metal website, front-end exploration and static deploy.',
     tags: ['JavaScript', 'GitHub Pages'],
     githubUrl: 'https://github.com/visuxlize/NCMRedesign',
     liveUrl: 'https://visuxlize.github.io/NCMRedesign/',
@@ -105,15 +96,20 @@ const Projects: React.FC = () => {
         transition={{ duration: 0.5 }}
         className="mb-0"
       >
-        <p className="text-xs font-semibold uppercase tracking-widest text-primary">WHAT I BUILD</p>
-        <h2 className="mt-2 font-display text-3xl font-bold text-slate-900 dark:text-white md:text-4xl">Projects</h2>
+        <p className="eyebrow">WHAT I BUILD</p>
+        <h2 className="mt-3 font-display text-3xl font-bold text-slate-900 dark:text-white md:text-4xl">
+          Selected{' '}
+          <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-purple-400 bg-clip-text text-transparent">
+            Projects
+          </span>
+        </h2>
         <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
           From{' '}
           <a href="https://github.com/visuxlize" target="_blank" rel="noopener noreferrer"
             className="font-medium text-primary underline-offset-2 hover:underline">
             github.com/visuxlize
           </a>
-          {' '}— live demos where deployed.
+          {'. Live demos where deployed.'}
         </p>
       </motion.header>
 
@@ -128,16 +124,16 @@ const Projects: React.FC = () => {
           <motion.article
             key={project.title}
             variants={cardVariants}
-            className="card-base group flex flex-col overflow-hidden transition-all duration-300 hover:border-primary/30"
+            className="card-base card-interactive group flex flex-col overflow-hidden"
           >
-            <div className={`h-2 w-full bg-gradient-to-r ${project.gradient}`} aria-hidden />
+            <div className={`h-1.5 w-full bg-gradient-to-r ${project.gradient} opacity-80 transition-opacity duration-300 group-hover:opacity-100`} aria-hidden />
             <div className="flex flex-col p-6">
               <div className="flex items-start justify-between gap-3">
                 <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
                   {project.title}
                 </h3>
                 {project.badge && (
-                  <span className="shrink-0 rounded-full border border-teal-500/40 bg-teal-950/40 px-2.5 py-0.5 text-[10px] font-semibold text-teal-400">
+                  <span className="shrink-0 rounded-full border border-primary/40 bg-primary/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary dark:text-primary-light">
                     {project.badge}
                   </span>
                 )}
@@ -167,10 +163,10 @@ const Projects: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => navigate(project.caseStudyPath!)}
-                    className="ml-auto flex items-center gap-1.5 text-sm font-medium text-primary transition-colors hover:text-primary/80"
+                    className="group/cs ml-auto flex items-center gap-1.5 text-sm font-medium text-primary transition-colors hover:text-primary/80"
                   >
                     Case study
-                    <ArrowRight size={13} strokeWidth={2.5} aria-hidden />
+                    <ArrowRight size={13} strokeWidth={2.5} aria-hidden className="transition-transform duration-300 group-hover/cs:translate-x-1" />
                   </button>
                 )}
               </div>
@@ -195,10 +191,10 @@ const Projects: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate('/case-studies')}
-          className="flex shrink-0 items-center gap-1.5 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+          className="btn-gradient group/cta shrink-0"
         >
           Case Studies
-          <ArrowRight size={14} strokeWidth={2.5} aria-hidden />
+          <ArrowRight size={14} strokeWidth={2.5} aria-hidden className="transition-transform duration-300 group-hover/cta:translate-x-1" />
         </button>
       </motion.div>
     </section>

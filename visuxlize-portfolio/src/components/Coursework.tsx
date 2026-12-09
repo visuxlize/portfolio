@@ -170,7 +170,7 @@ const courses: Course[] = [
     whatIBuilt: 'A comprehensive coffee shop database management system -- full schema design with ERD, normalized tables, complex JOIN queries, and aggregate reporting.',
     keySkills: ['SQL', 'MySQL', 'PostgreSQL', 'ERD', 'Normalization', 'JOINs'],
     concepts: ['Database design and 3NF normalization', 'ERD entity-relationship modeling', 'DDL: CREATE, ALTER, DROP', 'DML: SELECT, INSERT, UPDATE, DELETE', 'Complex JOINs and subqueries', 'Aggregate functions and GROUP BY', 'Foreign key constraints'],
-    highlight: 'Designing the coffee shop schema from scratch -- ERD first, normalization second, queries third -- gave me a mental model I now apply to every project. SQLite in MLB Edge Pro, PostgreSQL in Brasena.',
+    highlight: 'Designing the coffee shop schema from scratch -- ERD first, normalization second, queries third -- gave me a mental model I now apply to every project, from the database behind Edge Pro to client builds.',
     githubPath: 'https://github.com/visuxlize/Software-development-assignments/tree/main/SQL',
   },
   {
@@ -396,8 +396,8 @@ const Coursework: React.FC = () => {
           <h3 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-3">Applying it in the real world</h3>
           <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
             Every concept from these courses has a direct line to real projects.
-            Python OOP maps to FastAPI. SQL normalization maps to MLB Edge database design.
-            C# type discipline maps to TypeScript. IEEE documentation maps to product specs for Brasena and client work.
+            Python OOP maps to FastAPI. SQL normalization maps to Edge Pro's database design.
+            C# type discipline maps to TypeScript. IEEE documentation maps to product specs for Edge Pro and client work.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <button onClick={() => navigate('/')}
@@ -406,7 +406,7 @@ const Coursework: React.FC = () => {
             </button>
             <button onClick={() => navigate('/mlb-edge-pro')}
               className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90">
-              MLB Edge Pro case study
+              Edge Pro case study
             </button>
           </div>
         </motion.div>

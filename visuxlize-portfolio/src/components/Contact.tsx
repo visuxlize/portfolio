@@ -12,11 +12,12 @@ const Contact: React.FC = () => {
         viewport={{ once: true }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       >
-        <p className="text-xs font-semibold uppercase tracking-widest text-primary">
-          LET&apos;S TALK
-        </p>
+        <p className="eyebrow justify-center">LET&apos;S TALK</p>
         <h2 className="mt-4 font-display text-3xl font-bold text-slate-900 dark:text-white md:text-4xl">
-          Get In Touch
+          Get In{' '}
+          <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-purple-400 bg-clip-text text-transparent">
+            Touch
+          </span>
         </h2>
         <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-400">
           I&apos;m always open to new projects, collaborations, or just a good conversation about
@@ -25,8 +26,8 @@ const Contact: React.FC = () => {
 
         <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row sm:flex-wrap">
           <a
-            href="mailto:mAndres1994@gmail.com"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 font-medium text-white transition-colors hover:bg-primary-dark"
+            href="mailto:mandres1994@gmail.com"
+            className="btn-gradient justify-center !px-6 !py-3"
           >
             <Mail size={16} strokeWidth={2} aria-hidden />
             Email Me

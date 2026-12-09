@@ -154,7 +154,7 @@ function ArchitectureDiagram() {
                 fill={layer.fill} stroke={layer.stroke} strokeWidth="1.2" />
               <text x="22" y={layer.y + 14} fontSize="9" fontWeight="700" letterSpacing="1.4" fill={layer.labelColor}>
                 {layer.label}
-                {layer.sub && <tspan fill="var(--diagram-band-sub)" fontWeight="400"> — {layer.sub}</tspan>}
+                {layer.sub && <tspan fill="var(--diagram-band-sub)" fontWeight="400">, {layer.sub}</tspan>}
               </text>
               {layer.nodes.map((node, ni) => {
                 const nx = nodeCX[li][ni] - layer.nw / 2;
@@ -284,7 +284,7 @@ function SheetsArchitectureDiagram() {
   const nodeCX = layers.map(l => l.nodes.map((_, i) => layerNodeX(l.nodes.length, l.nw, l.ng, i)));
 
   return (
-    <DiagramWrap title="Google Sheets Automation — System Diagram">
+    <DiagramWrap title="Google Sheets Automation, System Diagram">
       <svg viewBox="0 0 760 380" className="w-full" style={{ minWidth: 480, fontFamily: 'DM Sans, sans-serif' }}>
         <defs>
           <marker id="gs-arrow" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
@@ -301,7 +301,7 @@ function SheetsArchitectureDiagram() {
                 fill={layer.fill} stroke={layer.stroke} strokeWidth="1.2" />
               <text x="22" y={layer.y + 14} fontSize="9" fontWeight="700" letterSpacing="1.4" fill={layer.labelColor}>
                 {layer.label}
-                {layer.sub && <tspan fill="var(--diagram-band-sub)" fontWeight="400"> — {layer.sub}</tspan>}
+                {layer.sub && <tspan fill="var(--diagram-band-sub)" fontWeight="400">, {layer.sub}</tspan>}
               </text>
               {layer.nodes.map((node, ni) => {
                 const nx = nodeCX[li][ni] - layer.nw / 2;
@@ -430,7 +430,7 @@ function ScheduleGridMockup() {
             <tr>
               <td className="py-1.5 pr-3 text-white/40 font-semibold">Power Hour</td>
               <td className="px-2" />
-              {['—', '—', '2–3p', '2–3p', '4–5p', '5–7p', '5–7p'].map((p, i) => (
+              {['·', '·', '2–3p', '2–3p', '4–5p', '5–7p', '5–7p'].map((p, i) => (
                 <td key={i} className="px-2 py-1.5 text-center rounded-md" style={{ background: 'rgba(251,191,36,0.1)', color: '#fbbf24' }}>{p}</td>
               ))}
             </tr>
@@ -459,10 +459,10 @@ const moduleMap = [
 const timeline = [
   { phase: 'Schema + Auth', desc: 'Supabase auth, Drizzle schema for all 14 tables, admin-only user creation. No public signup by design.' },
   { phase: 'Schedule Module', desc: 'Weekly grid with shift cell editing, paid-hours calc with break deduction, budget/LY rows, Power Hour row, PNG export via html2canvas.' },
-  { phase: 'RTO System', desc: 'Public /rto/submit form, in-app approval dashboard, rtoAvailabilitySync — schedule and availability rows updated atomically on approval.' },
-  { phase: 'Traffic Analytics', desc: 'Excel upload, weekly/hourly traffic tables, peak window calculation — peak windows drive the Power Hour row on the schedule.' },
+  { phase: 'RTO System', desc: 'Public /rto/submit form, in-app approval dashboard, rtoAvailabilitySync, schedule and availability rows updated atomically on approval.' },
+  { phase: 'Traffic Analytics', desc: 'Excel upload, weekly/hourly traffic tables, peak window calculation, peak windows drive the Power Hour row on the schedule.' },
   { phase: 'Daily Ops + Nightly Recap', desc: 'Morning wakeup with KPI goal cards, employee zoning chart (15-min blocks per employee 8am–9pm), nightly recap form with PNG export.' },
-  { phase: 'Showcase Mode', desc: 'Fully static GitHub Pages demo with fictional data — same design system, same layouts, deployed automatically on push to main.' },
+  { phase: 'Showcase Mode', desc: 'Fully static GitHub Pages demo with fictional data, same design system, same layouts, deployed automatically on push to main.' },
 ];
 
 const BrooklinenBackstage: React.FC = () => {
@@ -551,7 +551,7 @@ const BrooklinenBackstage: React.FC = () => {
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
               Brooklinen retail stores managed scheduling, time-off requests, and daily walkthroughs across
               spreadsheets, group chats, and paper. Building a weekly schedule meant manually cross-referencing
-              budget targets, last year's numbers, and availability — hours of work that still produced conflicts.
+              budget targets, last year's numbers, and availability, hours of work that still produced conflicts.
               A time-off request meant a text message. Daily goals lived in an email. Nightly recaps were typed
               in a notes app. Traffic data was disconnected from staffing entirely.
             </p>
@@ -565,7 +565,7 @@ const BrooklinenBackstage: React.FC = () => {
 
         <div className="my-14 h-px bg-[var(--border)]" />
 
-        {/* ── The Solution — Module Map ── */}
+        {/* ── The Solution, Module Map ── */}
         <motion.section initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="mb-14">
           <motion.div variants={fade}>
             <SectionLabel>The Solution</SectionLabel>
@@ -605,7 +605,7 @@ const BrooklinenBackstage: React.FC = () => {
             <SectionLabel>Deep Dive</SectionLabel>
             <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-4">RTO approval syncs the schedule automatically</h2>
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-8">
-              The hardest part wasn't the RTO form — it was making sure an approved request never has to be
+              The hardest part wasn't the RTO form, it was making sure an approved request never has to be
               manually re-entered anywhere else. <code className="text-xs">rtoAvailabilitySync</code> runs
               atomically on approval, writing both the schedule and availability tables in a single transaction
               so the two can never drift out of sync.
@@ -629,7 +629,7 @@ const BrooklinenBackstage: React.FC = () => {
           </motion.div>
           <motion.div variants={fade}>
             <p className="mt-4 text-xs text-slate-500 leading-relaxed">
-              PTO cells shown in amber — auto-populated by the RTO approval flow. Power Hour row pulled from
+              PTO cells shown in amber, auto-populated by the RTO approval flow. Power Hour row pulled from
               uploaded traffic data.
             </p>
           </motion.div>
@@ -665,7 +665,7 @@ const BrooklinenBackstage: React.FC = () => {
               {timeline.map((item, i) => (
                 <motion.li key={item.phase} variants={fade} className="relative pl-8">
                   <div className="absolute top-1 left-0 h-4 w-4 rounded-full border-2" style={{ borderColor: ACCENT, background: `${ACCENT}33` }} aria-hidden />
-                  <h4 className="font-display text-base font-semibold text-slate-900 dark:text-white">Phase {i + 1} — {item.phase}</h4>
+                  <h4 className="font-display text-base font-semibold text-slate-900 dark:text-white">Phase {i + 1}, {item.phase}</h4>
                   <p className="mt-1 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{item.desc}</p>
                 </motion.li>
               ))}

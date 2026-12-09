@@ -1,6 +1,8 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/Header';
+import ScrollProgress from './components/ui/ScrollProgress';
+import BackToTop from './components/ui/BackToTop';
 import Hero from './components/Hero';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
@@ -11,7 +13,6 @@ import MLBEdgePro from './components/MLBEdgePro';
 import Coursework from './components/Coursework';
 import CaseStudiesIndex from './components/case-studies/CaseStudiesIndex';
 import BrooklinenBackstage from './components/case-studies/BrooklinenBackstage';
-import Brasena from './components/case-studies/Brasena';
 import HeadzAintReady from './components/case-studies/HeadzAintReady';
 import SavageEntertainment from './components/case-studies/SavageEntertainment';
 import NCMRedesign from './components/case-studies/NCMRedesign';
@@ -20,7 +21,7 @@ import Monarca from './components/case-studies/Monarca';
 function SectionDivider() {
   return (
     <div className="mx-auto max-w-4xl px-6">
-      <div className="h-px bg-[var(--border)]" />
+      <div className="gradient-divider" />
     </div>
   );
 }
@@ -41,6 +42,14 @@ function Home() {
   );
 }
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  React.useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, [pathname]);
+  return null;
+}
+
 function AppShell({ children }: { children: React.ReactNode }) {
   const [isDark, setIsDark] = React.useState(() => {
     if (typeof window === 'undefined') return false;
@@ -57,9 +66,11 @@ function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="portfolio-page-bg min-h-screen text-[var(--fg)] transition-colors duration-300">
+      <ScrollProgress />
       <Header isDark={isDark} toggleDark={() => setIsDark((d) => !d)} />
       {children}
       <Footer />
+      <BackToTop />
     </div>
   );
 }
@@ -67,13 +78,13 @@ function AppShell({ children }: { children: React.ReactNode }) {
 function App() {
   return (
     <BrowserRouter basename="/portfolio">
+      <ScrollToTop />
       <AppShell>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/case-studies" element={<CaseStudiesIndex />} />
           <Route path="/mlb-edge-pro" element={<MLBEdgePro />} />
           <Route path="/brooklinen" element={<BrooklinenBackstage />} />
-          <Route path="/brasena" element={<Brasena />} />
           <Route path="/headz" element={<HeadzAintReady />} />
           <Route path="/savage" element={<SavageEntertainment />} />
           <Route path="/ncm" element={<NCMRedesign />} />
