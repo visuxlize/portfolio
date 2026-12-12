@@ -113,10 +113,7 @@ function FeaturedCard({ cs }: { cs: CaseStudy }) {
   const Icon = cs.icon;
   return (
     <motion.div variants={fade}>
-      <div
-        className="relative rounded-3xl overflow-hidden border border-white/10 p-8 sm:p-10"
-        style={{ background: 'linear-gradient(135deg, #0A0E14 0%, #0D1525 50%, #0A0E14 100%)' }}
-      >
+      <div className="featured-card card-interactive relative overflow-hidden rounded-3xl p-8 sm:p-10">
         <div
           className="absolute -top-24 -right-24 w-80 h-80 rounded-full opacity-30 pointer-events-none"
           style={{ background: `radial-gradient(circle, ${cs.accent}4d 0%, transparent 70%)` }}
@@ -129,7 +126,7 @@ function FeaturedCard({ cs }: { cs: CaseStudy }) {
             >
               {cs.category}
             </span>
-            <span className="text-[11px] font-semibold text-white/30">Case Study {cs.number} / 07</span>
+            <span className="text-[11px] font-semibold text-slate-400 dark:text-white/30">Case Study {cs.number} / 07</span>
           </div>
           <div className="flex flex-col sm:flex-row sm:items-center gap-6">
             <div
@@ -139,13 +136,13 @@ function FeaturedCard({ cs }: { cs: CaseStudy }) {
               <Icon size={24} style={{ color: cs.accent }} strokeWidth={1.8} />
             </div>
             <div className="flex-1">
-              <h3 className="font-display text-2xl sm:text-3xl font-bold text-white mb-2">{cs.title}</h3>
-              <p className="text-sm text-white/60 leading-relaxed max-w-2xl">{cs.description}</p>
+              <h3 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-2">{cs.title}</h3>
+              <p className="text-sm text-slate-600 dark:text-white/60 leading-relaxed max-w-2xl">{cs.description}</p>
             </div>
           </div>
           <div className="mt-6 flex flex-wrap items-center gap-2">
             {cs.tags.map((t) => (
-              <span key={t} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-medium text-white/60">
+              <span key={t} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-medium text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-white/60">
                 {t}
               </span>
             ))}

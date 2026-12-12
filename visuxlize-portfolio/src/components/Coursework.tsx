@@ -338,11 +338,11 @@ const Coursework: React.FC = () => {
                   <div className="flex flex-wrap items-start justify-between gap-3 mb-1">
                     <span className="text-xs font-semibold uppercase tracking-widest text-slate-500">{course.number} · Course {i + 1} of {courses.length}</span>
                     {course.status === 'completed' ? (
-                      <span className="flex items-center gap-1.5 rounded-full border border-teal-500/40 bg-teal-950/40 px-2.5 py-1 text-[10px] font-semibold text-teal-400">
+                      <span className="flex items-center gap-1.5 rounded-full border border-teal-500/40 bg-teal-50 dark:bg-teal-950/40 px-2.5 py-1 text-[10px] font-semibold text-teal-700 dark:text-teal-400">
                         <CheckCircle size={10} strokeWidth={2.5} /> Completed
                       </span>
                     ) : (
-                      <span className="flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-950/40 px-2.5 py-1 text-[10px] font-semibold text-amber-400">
+                      <span className="flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-50 dark:bg-amber-950/40 px-2.5 py-1 text-[10px] font-semibold text-amber-700 dark:text-amber-400">
                         <Clock size={10} strokeWidth={2.5} /> In Progress
                       </span>
                     )}

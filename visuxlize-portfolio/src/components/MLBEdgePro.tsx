@@ -816,9 +816,9 @@ const MLBEdgePro: React.FC = () => {
         <motion.div initial="hidden" animate="show" variants={stagger}>
           <motion.div variants={fade}>
             <div className="mb-4 flex flex-wrap items-center gap-3">
-              <span className="rounded-full border border-rose-500/40 bg-rose-950/40 px-3 py-1 text-xs font-semibold text-rose-400">Founder &amp; sole developer</span>
-              <span className="rounded-full border border-emerald-500/40 bg-emerald-950/40 px-3 py-1 text-xs font-semibold text-emerald-400">Live · Paying subscribers</span>
-              <span className="rounded-full border border-orange-500/40 bg-orange-950/40 px-3 py-1 text-xs font-semibold text-orange-400">iOS · Web</span>
+              <span className="rounded-full border border-rose-500/40 bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-600 dark:bg-rose-950/40 dark:text-rose-400">Founder &amp; sole developer</span>
+              <span className="rounded-full border border-emerald-500/40 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400">Live · Paying subscribers</span>
+              <span className="rounded-full border border-orange-500/40 bg-orange-50 px-3 py-1 text-xs font-semibold text-orange-600 dark:bg-orange-950/40 dark:text-orange-400">iOS · Web</span>
             </div>
             <SectionLabel>Case Study</SectionLabel>
             <h1 className="font-display text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white md:text-5xl">

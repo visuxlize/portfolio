@@ -123,7 +123,7 @@ const NCMRedesign: React.FC = () => {
               <span className="rounded-full px-3 py-1 text-xs font-semibold" style={{ color: ACCENT, background: `${ACCENT}1a`, border: `1px solid ${ACCENT}4d` }}>
                 Design Concept
               </span>
-              <span className="rounded-full border border-teal-500/40 bg-teal-950/40 px-3 py-1 text-xs font-semibold text-teal-400">Live Demo</span>
+              <span className="rounded-full border border-teal-500/40 bg-teal-50 dark:bg-teal-950/40 px-3 py-1 text-xs font-semibold text-teal-700 dark:text-teal-400">Live Demo</span>
             </div>
             <SectionLabel>Case Study</SectionLabel>
             <h1 className="font-display text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white md:text-5xl">
